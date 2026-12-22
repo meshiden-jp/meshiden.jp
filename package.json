@@ -10,7 +10,8 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "mail:preview": "npx --yes tsx scripts/preview-mail.ts && open /tmp/mail-preview.html"
   },
   "dependencies": {
     "@lottiefiles/dotlottie-react": "^0.13.0",
@@ -42,6 +43,7 @@
     "next-intl": "^3.26.3",
     "next-sitemap": "^4.2.3",
     "next-themes": "^0.4.6",
+    "nodemailer": "^10.0.10",
     "react": "^18",
     "react-dom": "^18",
     "react-icons": "^5.6.0",
@@ -61,11 +63,13 @@
     "sonner": "^2.0.1",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
+    "twitter-api-v2": "^1.29.1",
     "unified": "^11.0.5"
   },
   "devDependencies": {
     "@tailwindcss/line-clamp": "^0.4.4",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",

@@ -88,6 +88,9 @@ const withMDX = createMDX({
 // Merge MDX config with Next.js config
 export default withMDX(nextConfig)
 
+// 開発中は http（IP アドレス経由の実機確認など）で開くため、https への自動書き換えを外す
+const isDev = process.env.NODE_ENV === "development";
+
 // Google アナリティクス（Google シグナル含む）が通信・画像読み込みに使うドメイン
 // https://developers.google.com/tag-platform/security/guides/csp
 const googleAnalytics = [
@@ -143,7 +146,7 @@ const cspDirectives = {
   "object-src": ["'none'"],
   // 自サイト内（トップの Unity）からの埋め込みは許可する
   "frame-ancestors": ["'self'"],
-  "upgrade-insecure-requests": [],
+  ...(isDev ? {} : { "upgrade-insecure-requests": [] }),
 };
 
 const cspHeader = Object.entries(cspDirectives)

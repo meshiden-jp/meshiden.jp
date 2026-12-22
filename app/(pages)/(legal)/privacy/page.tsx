@@ -1,4 +1,29 @@
 import React from 'react'
+import type { Metadata } from 'next'
+
+const url = 'https://meshiden.jp/privacy'
+const title = 'プライバシーポリシー｜飯田優斗のポートフォリオサイト'
+const description = '当サイトにおける個人情報の取扱いについて説明するプライバシーポリシーです。'
+const ogImage = 'https://meshiden.jp/ogp-default.jpg'
+
+export const metadata: Metadata = {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+        title,
+        description,
+        url,
+        type: 'website',
+        images: [{ url: ogImage }],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: [ogImage],
+    },
+}
 
 const page = () => {
     return (

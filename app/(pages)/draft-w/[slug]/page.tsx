@@ -11,6 +11,7 @@ import CodeBlock from "@/components/layouts/code-block";
 import ScrollTable from "@/components/layouts/scroll-table";
 import React from "react";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
+import { formatDate } from "@/lib/utils";
 
 
 export const dynamic = "force-dynamic";
@@ -75,7 +76,7 @@ export default async function DraftPage({ params, searchParams }: Props) {
           />
           <div className="article" >
             <h1>{blog.title}</h1>
-            <p>{new Date(blog.publishedAt).toLocaleDateString()}</p>
+            <p>{formatDate(blog.publishedAt)}</p>
             {jsxContent}
           </div>
         </div>

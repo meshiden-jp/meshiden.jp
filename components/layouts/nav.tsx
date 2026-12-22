@@ -1,15 +1,28 @@
 import React from 'react'
+import Link from 'next/link'
+import { SheetClose } from '@/components/ui/sheet'
 
-const lists = () => {
+const links = [
+    { href: '/work', label: '作品一覧' },
+    { href: '/profile', label: '自己紹介' },
+    { href: '/news', label: 'お知らせ' },
+    { href: '/blog', label: '技術ブログ' },
+    { href: '/contact', label: 'お問い合わせ' },
+]
+
+const Nav = ({ inSheet = false }: { inSheet?: boolean }) => {
     return (
         <>
-            <li><a href="/work">作品一覧</a></li>
-            <li><a href="/profile">自己紹介</a></li>
-            <li><a href="/news">お知らせ</a></li>
-            <li><a href="/blog">技術ブログ</a></li>
-            <li><a href="/contact">お問い合わせ</a></li>
+            {links.map(({ href, label }) => {
+                const link = <Link href={href}>{label}</Link>
+                return (
+                    <li key={href}>
+                        {inSheet ? <SheetClose asChild>{link}</SheetClose> : link}
+                    </li>
+                )
+            })}
         </>
     )
 }
 
-export default lists
+export default Nav
