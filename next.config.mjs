@@ -110,6 +110,7 @@ const cspDirectives = {
     "https://use.fontawesome.com", "https://kit.fontawesome.com", "https://ka-f.fontawesome.com",
     "https://www.googletagmanager.com",
     "https://challenges.cloudflare.com", // お問い合わせフォームの Cloudflare Turnstile
+    "https://static.cloudflareinsights.com", // Cloudflare Web Analytics（Cloudflare が自動で差し込む）
   ],
   "style-src": [
     "'self'", "'unsafe-inline'",
@@ -132,6 +133,7 @@ const cspDirectives = {
     "https://*.microcms.io", // お知らせ・一覧などをブラウザから取得している
     "https://*.algolia.net", "https://*.algolianet.com", // サイト内検索
     "https://ka-f.fontawesome.com", "https://use.typekit.net",
+    "https://cloudflareinsights.com", // Cloudflare Web Analytics
     ...googleAnalytics,
   ],
   "frame-src": [
