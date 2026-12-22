@@ -7,6 +7,8 @@ import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeReact from "rehype-react";
+import CodeBlock from "@/components/layouts/code-block";
+import ScrollTable from "@/components/layouts/scroll-table";
 import React from "react";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 
@@ -36,6 +38,8 @@ export default async function DraftPage({ params, searchParams }: Props) {
       endpoint: "work",
       contentId: slug,
       queries: { draftKey },
+      // 下書きは常に最新を表示する（キャッシュすると古い本文が出続ける）
+      customRequestInit: { cache: "no-store" },
     });
 
     const htmlString = blog.body;
@@ -50,6 +54,7 @@ export default async function DraftPage({ params, searchParams }: Props) {
         jsx,
         jsxs,
         Fragment,
+        components: { pre: CodeBlock, table: ScrollTable },
       });
 
 

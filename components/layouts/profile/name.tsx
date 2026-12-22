@@ -13,7 +13,7 @@ const name = () => {
             alt='飯田優斗のポートレート。'
             draggable="false"
           />
-          <div className="balloon4 absolute top-[-42px] left-[-32px] text-sm sm:text-base text-gray-600">
+          <div className="balloon4 absolute top-[-42px] left-[-32px] text-sm sm:text-base text-muted-foreground">
               <div className="balloon4-inner">
                 <p className=' leading-6'>
                   アソビ心が挑戦のカギ🔑<br />

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { client } from "@/lib/client";
 import { Noto_Sans_JP } from "next/font/google";
-import { Toaster } from "sonner";
 import "./globals.css";
 import Header from "@/components/layouts/header";
 import Footer from "@/components/layouts/footer";
 import Script from "next/script";
 import BreadcrumbWrapper from "@/components/layouts/breadcrumbwrapper";
 import ConsoleArt from "@/components/console-art";
+import ThemeProvider from "@/components/theme-provider";
+import ThemeToaster from "@/components/theme-toaster";
 
 // ✅ フォント設定（Noto Sans JP）
 const notoSansJP = Noto_Sans_JP({
@@ -70,20 +71,23 @@ export async function generateMetadata(
 // ✅ ルートレイアウト
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/rvs7vvb.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></link>
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
+        <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"/>
         <link rel="apple-touch-icon" sizes="180x180" href="/icon.png"></link>
         <link rel="canonical" href="https://meshiden.jp"></link>
       </head>
       <body className={`${notoSansJP.variable} antialiased flex min-h-screen flex-col`}>
-        <Header />
-        <Toaster position="top-right" />
-        <div className="flex-grow overflow-hidden">{children}</div>
-        <BreadcrumbWrapper />
-        <Footer />
+        <ThemeProvider>
+          <Header />
+          <ThemeToaster />
+          <div className="flex-grow overflow-hidden">{children}</div>
+          <BreadcrumbWrapper />
+          <Footer />
+        </ThemeProvider>
         <ConsoleArt />
 
         {/* ✅ FontAwesome */}
@@ -99,9 +103,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             gtag('config', 'G-Y05F7K44N3');
           `}
         </Script>
-
-        {/* ✅ Google reCAPTCHA */}
-        <Script src="https://www.google.com/recaptcha/api.js" strategy="afterInteractive" />
       </body>
     </html>
   );

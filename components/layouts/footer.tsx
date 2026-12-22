@@ -6,7 +6,7 @@ import Image from 'next/image'
 // import { Separator } from '../ui/separator'
 const footer = () => {
     return (
-        <div className='bg-[#f5f5f7] text-[#6c6c6c] py-8 no-print'>
+        <div className='bg-surface text-muted-foreground py-8 no-print'>
             <div className='h-auto w-[90%]  m-auto'>
                 {/* <Separator className='my-8'/> */}
                 <div className='lg:flex lg:flex-row-reverse justify-between mt-8 mb-16'>

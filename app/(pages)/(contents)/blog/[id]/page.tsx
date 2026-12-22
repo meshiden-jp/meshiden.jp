@@ -8,6 +8,8 @@ import { unified } from "unified";
 import rehypeParse from "rehype-parse";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeReact from "rehype-react";
+import CodeBlock from "@/components/layouts/code-block";
+import ScrollTable from "@/components/layouts/scroll-table";
 import React from "react";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { Badge } from "@/components/ui/badge";
@@ -114,6 +116,7 @@ export default async function BlogDetail({ params }: { params?: { id?: string } 
       jsx,
       jsxs,
       Fragment,
+      components: { pre: CodeBlock, table: ScrollTable },
     });
 
 
@@ -148,7 +151,7 @@ export default async function BlogDetail({ params }: { params?: { id?: string } 
                   >
                     <Badge
                       variant="hashtag"
-                      className="text-black"
+                      className="text-foreground"
                     >
                       {typeof cat === "string" ? cat : cat.name}
                   </Badge>
@@ -160,7 +163,7 @@ export default async function BlogDetail({ params }: { params?: { id?: string } 
             {jsxContent}
           </div>
         </div>
-        <a className="flex justify-center w-full" href="/blog">
+        <a className="flex justify-center w-full no-print" href="/blog">
           <Button className="sm:w-[50%] w-full">一覧に戻る</Button>
         </a>
       </div>

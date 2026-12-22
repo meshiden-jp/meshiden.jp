@@ -177,7 +177,7 @@ function NewsPageInner() {
                     {new Date(post.publishedAt).toLocaleDateString()}
                   </TableCell>
                   <TableCell className="w-1/4 sm:w-1/12 text-[10px] align-text-top font-medium text-center min-w-32">
-                    <p className="text-[10px] bg-gray-100 px-2 leading-5 rounded-sm">
+                    <p className="text-[10px] bg-muted px-2 leading-5 rounded-sm">
                       {post.tag}
                     </p>
                   </TableCell>

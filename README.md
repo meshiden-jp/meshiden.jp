@@ -9,7 +9,7 @@
 - スタイリング: Tailwind CSS
 - CI/CD: AWS Amplify
 - CMS: microCMS
-- セキュリティ: reCAPTCHA
+- セキュリティ: Cloudflare Turnstile
 - 画像配信: Cloudinary
 
 ## ディレクトリ構成

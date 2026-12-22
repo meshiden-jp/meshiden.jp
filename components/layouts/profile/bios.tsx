@@ -1,5 +1,10 @@
 import React from 'react'
 import {
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import {
   Table,
   TableBody,
   TableCell,
@@ -41,19 +46,21 @@ const items = [
 
 const biography = () => {
   return (
-    <div>
-      <h2 id='bios'>経歴</h2>
-      <Table>
-        <TableBody>
-          {items.map((item) => (
-            <TableRow key={item.year}>
-              <TableCell className="w-[20%] font-medium align-text-top pl-2 sm:pl-4 leading-8">{item.year}</TableCell>
-              <TableCell className="pr-2 sm:pr-4">{item.biography}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+    <AccordionItem value="bios">
+      <AccordionTrigger><h2 id='bios' className="py-0">経歴</h2></AccordionTrigger>
+      <AccordionContent>
+        <Table>
+          <TableBody>
+            {items.map((item) => (
+              <TableRow key={item.year} className="flex flex-wrap sm:table-row border-b">
+                <TableCell className="w-full sm:w-[20%] font-medium align-text-top px-2 sm:px-4 pb-0 sm:pb-4 leading-8">{item.year}</TableCell>
+                <TableCell className="w-full sm:w-auto pt-0 sm:pt-4 px-2 sm:px-4">{item.biography}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </AccordionContent>
+    </AccordionItem>
   )
 }
 

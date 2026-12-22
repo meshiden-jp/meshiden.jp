@@ -5,11 +5,12 @@ import React from 'react'
 import Lowernav from './lowernav'
 import Nav from './nav'
 import AlgoliaSearch from './algolia-search'
+import ThemeToggle from './theme-toggle'
 
 import {
     Sheet,
     SheetContent,
-    SheetDescription,
+    SheetTitle,
     SheetHeader,
     SheetTrigger,
 } from "@/components/ui/sheet"
@@ -24,7 +25,7 @@ const Header = () => {
     }, []);
 
     return (
-        <div className='sticky top-0 w-full z-50 text-black bg-white/80 backdrop-saturate-[180%] backdrop-blur-xl no-print'>
+        <div className='sticky top-0 w-full z-50 text-foreground bg-background/80 backdrop-saturate-[180%] backdrop-blur-xl no-print'>
             <div className='lg:h-14 h-12 w-[90%] m-auto flex justify-between items-center'>
                 <a className='flex' href="/">
                     {isPrideMonth && (
@@ -35,13 +36,15 @@ const Header = () => {
                     )}
                 </a>
                 <div className='lg:hidden flex items-center gap-2'>
+                    <ThemeToggle />
                     <AlgoliaSearch />
                     <Sheet>
                         <SheetTrigger aria-label="メニューバー"><i className="fa-solid fa-bars"></i></SheetTrigger>
-                        <SheetContent className='w-screen pt-24'>
+                        <SheetContent className='w-screen pt-24' aria-describedby={undefined}>
+                            <SheetTitle className='sr-only'>メニュー</SheetTitle>
                             <SheetHeader>
-                                <SheetDescription>
-                                    <ul className='text-2xl text-black font-bold grid gap-8 pl-8 text-left'>
+                                <div className="text-sm text-muted-foreground">
+                                    <ul className='text-2xl text-foreground font-bold grid gap-8 pl-8 text-left'>
                                         <Nav />
                                     </ul>
                                     <div className='text-left pt-16  pl-8'>
@@ -49,7 +52,7 @@ const Header = () => {
                                             <Lowernav />
                                         </ul>
                                     </div>
-                                </SheetDescription>
+                                </div>
                             </SheetHeader>
                         </SheetContent>
                     </Sheet>
@@ -59,6 +62,7 @@ const Header = () => {
                     <ul id='header' className='gap-8 font-bold flex text-sm'>
                         <Nav />
                     </ul>
+                    <ThemeToggle />
                     <AlgoliaSearch />
                 </div>
             </div>

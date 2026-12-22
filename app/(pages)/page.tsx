@@ -7,6 +7,7 @@ import Profile from "@/components/layouts/top/profile";
 import News from "@/components/layouts/top/news";
 import Techblog from "@/components/layouts/top/blog";
 import Head from "next/head";
+import { useTheme } from "next-themes";
 
 type UnityLoadedMessage = { type: "UNITY_LOADED" };
 
@@ -19,6 +20,11 @@ export default function Home() {
   const fadeMs = 550;
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // テーマはブラウザでしか分からないため、マウント後に判定する。ダークモードでは Unity を表示しない
+  const showUnity = mounted && resolvedTheme === "light";
   const [loadingVisible, setLoadingVisible] = useState(true);
   const [loadingFading, setLoadingFading] = useState(false);
   // const [isPrideMonth, setIsPrideMonth] = useState(false);
@@ -53,24 +59,26 @@ export default function Home() {
 
   useEffect(() => {
     iframeRef.current?.setAttribute("allow", "autoplay");
-  }, []);
+  }, [showUnity]);
   return (
     <div className="overflow-hidden">
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 w-full h-full z-8 select-none">
-          <iframe
-            ref={iframeRef}
-            src="/unity/index.html"
-            className="w-full h-full border-0 pointer-events-none blur-3xl scale-110"
-            allowFullScreen
-          />
-          <div className="fade"></div>
-        </div>
+        {showUnity && (
+          <div className="absolute inset-0 w-full h-full z-8 select-none">
+            <iframe
+              ref={iframeRef}
+              src="/unity/index.html"
+              className="w-full h-full border-0 pointer-events-none blur-3xl scale-110"
+              allowFullScreen
+            />
+            <div className="fade"></div>
+          </div>
+        )}
 
-        {loadingVisible && (
+        {showUnity && loadingVisible && (
           <div
             className={[
-              "absolute inset-0 z-9 bg-white",
+              "absolute inset-0 z-9 bg-background",
               "transition-opacity ease-out select-none",
               loadingFading ? "opacity-0" : "opacity-100",
             ].join(" ")}

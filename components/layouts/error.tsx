@@ -9,7 +9,7 @@ const error = () => {
                     <h2 className="pt-6">記事を読み込めませんでした</h2>
                     <p className="">
                         しばらくしてから、再度読み込んでください。<br />
-                        状況が改善しない場合は、<a className='border-b-[1.5px] border-black' href="/contact">お問い合わせフォーム</a>にご連絡ください。
+                        状況が改善しない場合は、<a className='border-b-[1.5px] border-foreground' href="/contact">お問い合わせフォーム</a>にご連絡ください。
                     </p>
                 </div>
             </div>
