@@ -14,6 +14,8 @@ import ScrollTable from "@/components/layouts/scroll-table";
 import React from "react";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { formatDate } from "@/lib/utils";
+import { rewriteExternalLinks } from "@/lib/rewrite-links";
+import linkMapping from "@/lib/link-mapping.json";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const baseUrl = "https://meshiden.jp";
@@ -102,7 +104,12 @@ export default async function BlogDetail({ params }: { params?: { id?: string } 
   if (!blog) {
     notFound();
   }
-  const htmlString = blog.body;
+  // 外部リンクを s.meshiden.jp 経由に書き換えてクリック計測する
+  // (対応表はビルド時に scripts/sync-links.mjs が生成。無いURLは元リンクのまま)
+  const htmlString = rewriteExternalLinks(
+    blog.body,
+    linkMapping as Record<string, string>
+  );
 
   const processor = unified()
     .use(rehypeParse, { fragment: true })
