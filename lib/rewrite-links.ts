@@ -44,7 +44,11 @@ const HREF_RE = /(<a\b[^>]*?\bhref\s*=\s*)(["'])(.*?)\2/gi;
 export function extractExternalLinks(html: string): string[] {
   const seen = new Set<string>();
   const links: string[] = [];
-  for (const m of String(html).matchAll(HREF_RE)) {
+  // tsconfig に target 指定が無く既定 (ES5 相当) のため、matchAll の
+  // イテレータを for-of すると downlevelIteration エラーになる。exec ループで回す。
+  const re = new RegExp(HREF_RE.source, HREF_RE.flags);
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(String(html))) !== null) {
     const href = decodeHtmlEntities(m[3]);
     if (isExternalLink(href) && !seen.has(href)) {
       seen.add(href);
