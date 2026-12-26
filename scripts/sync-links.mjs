@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// microCMSのブログ記事(tech-blog)本文から外部リンクを抽出し、
+// microCMSのブログ記事(tech-blog)と作品(work)本文から外部リンクを抽出し、
 // YOURLS(s.meshiden.jp)で短縮URLを発行して lib/link-mapping.json に保存する同期スクリプト。
 // Amplifyのビルド時(package.json の prebuild)に実行される想定。
 //
@@ -112,11 +112,11 @@ async function fallback(reason) {
   process.exit(0);
 }
 
-async function fetchAllArticles() {
+async function fetchAllArticles(endpoint) {
   const articles = [];
   const limit = 100;
   for (let offset = 0; ; offset += limit) {
-    const url = `${microcmsBase}/tech-blog?limit=${limit}&offset=${offset}&fields=id,title,body`;
+    const url = `${microcmsBase}/${endpoint}?limit=${limit}&offset=${offset}&fields=id,title,body`;
     const res = await fetch(url, {
       headers: { "X-MICROCMS-API-KEY": apiKey },
       signal: AbortSignal.timeout(15000),
@@ -162,13 +162,25 @@ async function main() {
     await fallback("YOURLS_SIGNATURE が未設定(Amplify環境変数を確認)");
   }
 
-  let articles;
-  try {
-    articles = await fetchAllArticles();
-  } catch (e) {
-    await fallback(`microCMS記事取得に失敗: ${e.message}`);
+  // ブログ(tech-blog)と作品(work)の両方を対象にする。
+  // 片方の取得に失敗しても、もう片方だけで同期を続ける(巻き込まない)。
+  const articles = [];
+  let fetchedEndpoints = 0;
+  for (const endpoint of ["tech-blog", "work"]) {
+    try {
+      const fetched = await fetchAllArticles(endpoint);
+      articles.push(...fetched);
+      fetchedEndpoints++;
+      console.log(`[sync-links] ${endpoint} ${fetched.length} 件を取得`);
+    } catch (e) {
+      console.warn(
+        `[sync-links] ${endpoint} の取得に失敗(スキップ): ${e.message}`
+      );
+    }
   }
-  console.log(`[sync-links] 記事 ${articles.length} 件を取得`);
+  if (fetchedEndpoints === 0) {
+    await fallback("microCMS記事取得に失敗(tech-blog / work とも)");
+  }
 
   const mapping = await loadMapping();
   // URL -> 最初に見つかった記事タイトル(YOURLS側の表示名に使う)
