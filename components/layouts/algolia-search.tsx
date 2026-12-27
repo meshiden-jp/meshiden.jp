@@ -166,7 +166,7 @@ export default function AlgoliaSearch() {
           <div
             ref={containerRef}
             tabIndex={-1}
-            className="bg-background dark:bg-surface dark:ring-1 dark:ring-border rounded-3xl shadow-2xl w-full sm:max-w-[70%] lg:max-w-[50%] overflow-hidden outline-none"
+            className="bg-background dark:ring-1 dark:ring-border rounded-3xl shadow-2xl w-full sm:max-w-[70%] lg:max-w-[50%] overflow-hidden outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <InstantSearch searchClient={searchClient} indexName={indexName}>
