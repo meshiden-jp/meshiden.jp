@@ -557,7 +557,7 @@ label{
   }
   /* ダークモード（初期値は OS の設定。切り替えボタンで変更できる） */
   .dark {
-    --background: 0 0% 3.9%;
+    --background: 0 0% 9%;
     --foreground: 0 0% 98%;
     --card: 0 0% 3.9%;
     --card-foreground: 0 0% 98%;
@@ -581,7 +581,7 @@ label{
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --surface: 0 0% 9%;
+    --surface: 0 0% 3.9%;
     --code-bg: 0 0% 16%;
     --callout-check-bg: #1d2a14;
     --callout-check: #7cc45a;

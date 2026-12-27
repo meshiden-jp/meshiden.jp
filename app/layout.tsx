@@ -106,7 +106,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="https://use.typekit.net/rvs7vvb.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></link>
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/>
-        <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)"/>
+        <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)"/>
         <link rel="apple-touch-icon" sizes="180x180" href="/icon.png"></link>
         <script
           type="application/ld+json"

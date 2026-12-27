@@ -32,7 +32,7 @@ const ThemeToggle = () => {
         <DropdownMenu.Content
           align="end"
           sideOffset={8}
-          className="z-[100] min-w-40 rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg dark:bg-surface"
+          className="z-[100] min-w-40 rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg dark:bg-background"
         >
           <DropdownMenu.RadioGroup value={current.value} onValueChange={setTheme}>
             {options.map((option) => (

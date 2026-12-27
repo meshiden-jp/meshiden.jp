@@ -9,7 +9,7 @@ const ThemeColorSync = () => {
 
   useEffect(() => {
     if (!resolvedTheme) return;
-    const color = resolvedTheme === "dark" ? "#0a0a0a" : "#ffffff";
+    const color = resolvedTheme === "dark" ? "#171717" : "#ffffff";
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
       meta.setAttribute("content", color);
     });
