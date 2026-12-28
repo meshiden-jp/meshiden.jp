@@ -76,7 +76,7 @@ export default function BlogPage() {
                         <div className="overflow-hidden rounded-lg">
                           <Image
                             src={post.header_image.url}
-                            alt={post.title}
+                            alt=""
                             width={1600}
                             height={900}
                             className="object-cover transition-transform duration-300 ease-in-out sm:hover:scale-105 p-0"

@@ -10,7 +10,7 @@ const name = () => {
             src='/image/profile.JPG'
             width='900'
             height='900'
-            alt='飯田優斗のポートレート。'
+            alt='飯田優斗のポートレート'
             draggable="false"
           />
           <div className="balloon4 absolute top-[-42px] left-[-32px] text-sm sm:text-base text-muted-foreground">

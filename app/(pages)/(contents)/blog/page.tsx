@@ -205,7 +205,7 @@ function BlogPageInner() {
                         <div className="overflow-hidden rounded-lg">
                           <Image
                             src={post.header_image.url}
-                            alt={post.title}
+                            alt=""
                             width={900}
                             height={900}
                             className="object-cover transition-transform duration-300 ease-in-out lg:hover:scale-105 p-0"

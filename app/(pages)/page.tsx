@@ -67,6 +67,9 @@ export default function Home() {
             <iframe
               ref={iframeRef}
               src="/unity/index.html"
+              title="背景の装飾アニメーション"
+              aria-hidden="true"
+              tabIndex={-1}
               className="w-full h-full border-0 pointer-events-none blur-3xl scale-110"
               allowFullScreen
             />
@@ -90,7 +93,7 @@ export default function Home() {
           <Image
             className="sm:max-w-[50%] sm:w-auto w-[100%] sm:max-h-[80vh] sm:h-auto mx-auto sm:mx-0 sm:pt-0 relative sm:ml-auto z-0 rounded-[12%] object-cover aspect-square select-none"
             src="https://res.cloudinary.com/dxsccj7j7/image/upload/f_auto,q_auto/v1747444269/IMG_8945_hcewea.jpg"
-            alt="飯田優斗が背を向けてポーズを取っている画像"
+            alt="飯田優斗が背を向けてポーズを取っている"
             width={1024}
             height={1024}
             priority

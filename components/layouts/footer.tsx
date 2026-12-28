@@ -31,7 +31,7 @@ const footer = () => {
                 {/* <Separator className='my-8'/> */}
                 <Image
                     src="/wordmark.svg"
-                    alt="ワードマーク"
+                    alt=""
                     width={0}
                     height={0}
                     sizes="100vw"
