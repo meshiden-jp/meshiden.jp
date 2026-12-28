@@ -11,6 +11,7 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeReact from "rehype-react";
 import CodeBlock from "@/components/layouts/code-block";
 import ScrollTable from "@/components/layouts/scroll-table";
+import ArticleImage from "@/components/layouts/article-image";
 import React from "react";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { formatDate } from "@/lib/utils";
@@ -121,7 +122,7 @@ export default async function BlogDetail({ params }: { params?: { id?: string } 
       jsx,
       jsxs,
       Fragment,
-      components: { pre: CodeBlock, table: ScrollTable },
+      components: { pre: CodeBlock, table: ScrollTable, img: ArticleImage },
     });
 
 
@@ -133,7 +134,7 @@ export default async function BlogDetail({ params }: { params?: { id?: string } 
       <div className="pb-16">
         <Image
           src={blog.header_image.url}
-          alt={blog.title}
+          alt=""
           width={900}
           height={900}
           className="object-cover p-0 rounded-lg"
