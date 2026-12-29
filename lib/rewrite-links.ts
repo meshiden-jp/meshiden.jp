@@ -75,3 +75,27 @@ export function rewriteExternalLinks(
     }
   );
 }
+
+/**
+ * 中身の無いアンカー(microCMS埋め込みカード等)に表示テキストを入れる。
+ * 例: <a href="https://github.com/meshiden-jp/marp"></a>
+ *   -> <a href="https://github.com/meshiden-jp/marp">github.com/meshiden-jp/marp</a>
+ * テキストのあるアンカー・相対リンクは触らない。
+ */
+export function fillEmptyAnchors(html: string): string {
+  return String(html).replace(
+    /(<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\2[^>]*>)(\s*)(<\/a>)/gi,
+    (whole, open: string, _q: string, href: string, _ws: string, close: string) => {
+      let label: string;
+      try {
+        const u = new URL(decodeHtmlEntities(href));
+        if (u.protocol !== "http:" && u.protocol !== "https:") return whole;
+        label = u.hostname + (u.pathname === "/" ? "" : u.pathname);
+      } catch {
+        return whole;
+      }
+      const esc = label.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      return `${open}${esc}${close}`;
+    }
+  );
+}
