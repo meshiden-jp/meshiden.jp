@@ -91,24 +91,12 @@ export default withMDX(nextConfig)
 // 開発中は http（IP アドレス経由の実機確認など）で開くため、https への自動書き換えを外す
 const isDev = process.env.NODE_ENV === "development";
 
-// Google アナリティクス（Google シグナル含む）が通信・画像読み込みに使うドメイン
-// https://developers.google.com/tag-platform/security/guides/csp
-const googleAnalytics = [
-  "https://*.google-analytics.com",
-  "https://*.analytics.google.com",
-  "https://*.googletagmanager.com",
-  "https://*.g.doubleclick.net",
-  "https://*.google.com",
-  "https://*.google.co.jp",
-];
-
 const cspDirectives = {
   "default-src": ["'self'"],
   // 'unsafe-eval' は Unity（WebAssembly）と開発サーバーに必要
   "script-src": [
     "'self'", "'unsafe-eval'", "'unsafe-inline'",
     "https://use.fontawesome.com", "https://kit.fontawesome.com", "https://ka-f.fontawesome.com",
-    "https://www.googletagmanager.com",
     "https://challenges.cloudflare.com", // お問い合わせフォームの Cloudflare Turnstile
     "https://static.cloudflareinsights.com", // Cloudflare Web Analytics（Cloudflare が自動で差し込む）
   ],
@@ -126,7 +114,6 @@ const cspDirectives = {
     "'self'", "data:",
     "https://images.microcms-assets.io", "https://res.cloudinary.com",
     "https://placehold.jp", "https://nextjs.org", "https://example.com", "https://use.typekit.net",
-    ...googleAnalytics,
   ],
   "connect-src": [
     "'self'",
@@ -134,7 +121,6 @@ const cspDirectives = {
     "https://*.algolia.net", "https://*.algolianet.com", // サイト内検索
     "https://ka-f.fontawesome.com", "https://use.typekit.net",
     "https://cloudflareinsights.com", // Cloudflare Web Analytics
-    ...googleAnalytics,
   ],
   "frame-src": [
     "'self'", // トップの Unity
