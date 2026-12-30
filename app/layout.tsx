@@ -131,9 +131,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Script src="https://kit.fontawesome.com/4e6b2556d7.js" strategy="afterInteractive" />
 
         {/* Cloudflare Web Analytics（自動注入が効かないため手動埋め込み） */}
-        <script
-          type="module"
+        <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"
+          strategy="afterInteractive"
           data-cf-beacon='{"token": "7b9173bf1311401ebf860ec6b22cc79f"}'
         />
 
