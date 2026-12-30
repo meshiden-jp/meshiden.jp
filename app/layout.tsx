@@ -130,16 +130,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* ✅ FontAwesome */}
         <Script src="https://kit.fontawesome.com/4e6b2556d7.js" strategy="afterInteractive" />
 
-        {/* ✅ Google Analytics */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=G-Y05F7K44N3`} strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-Y05F7K44N3');
-          `}
-        </Script>
       </body>
     </html>
   );
