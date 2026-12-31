@@ -104,7 +104,7 @@ function buildHtml(input: ContactMailInput, receivedAt: string, year: string): s
             <td style="padding:16px 8px 0; font-family:${FONT}; font-size:11px; line-height:18px; color:#5f6368; text-align:left;">
               このメールは、お問い合わせフォームの送信を受け付けたことをお知らせするために、自動で送信されました。<br>
               お心当たりのない場合は、恐れ入りますが破棄していただきますようお願いいたします。<br><br>
-              &copy; ${year} IIDA Yuto All Rights Reserved.
+              &copy; ${year} IIDA Yuto
             </td>
           </tr>
 
