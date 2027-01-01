@@ -206,9 +206,9 @@ function BlogPageInner() {
                           <Image
                             src={post.header_image.url}
                             alt=""
-                            width={900}
+                            width={1600}
                             height={900}
-                            className="object-cover transition-transform duration-300 ease-in-out lg:hover:scale-105 p-0"
+                            className="w-full aspect-video object-cover transition-transform duration-300 ease-in-out lg:hover:scale-105 p-0"
                           />
                         </div>
                       )}

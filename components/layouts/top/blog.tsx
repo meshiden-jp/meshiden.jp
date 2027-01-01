@@ -79,7 +79,7 @@ export default function BlogPage() {
                             alt=""
                             width={1600}
                             height={900}
-                            className="object-cover transition-transform duration-300 ease-in-out sm:hover:scale-105 p-0"
+                            className="w-full aspect-video object-cover transition-transform duration-300 ease-in-out sm:hover:scale-105 p-0"
                           />
                         </div>
                       )}

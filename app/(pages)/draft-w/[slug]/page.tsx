@@ -71,9 +71,9 @@ export default async function DraftPage({ params, searchParams }: Props) {
           <Image
             src={headerImageUrl}
             alt=""
-            width={900}
+            width={1600}
             height={900}
-            className="object-cover p-0 rounded-lg"
+            className="w-full aspect-video object-cover p-0 rounded-lg"
           />
           <div className="article" >
             <h1>{blog.title}</h1>
